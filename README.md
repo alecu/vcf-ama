@@ -18,7 +18,8 @@ Responsive website for collecting and ranking interview questions during an offl
 npm start
 ```
 
-The app starts on `http://localhost:3000`.
+The app starts on `http://localhost:3000` and also opens a Cloudflare Quick
+Tunnel automatically, using that public URL in the presenter QR.
 
 ## Moderator access
 

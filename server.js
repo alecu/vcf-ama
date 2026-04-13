@@ -1,4 +1,5 @@
 const http = require("node:http");
+const { spawn } = require("node:child_process");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
@@ -24,6 +25,9 @@ const initialStore = {
 
 let store = structuredClone(initialStore);
 let writeQueue = Promise.resolve();
+let runtimePublicBaseUrl = PUBLIC_BASE_URL;
+let cloudflaredProcess = null;
+let shuttingDown = false;
 
 async function ensureStore() {
   await fs.mkdir(DATA_DIR, { recursive: true });
@@ -126,8 +130,8 @@ function getJoinUrls(request) {
   const requestHost = request.headers["x-forwarded-host"] || request.headers.host;
   const urls = new Set();
 
-  if (PUBLIC_BASE_URL) {
-    urls.add(PUBLIC_BASE_URL);
+  if (runtimePublicBaseUrl) {
+    urls.add(runtimePublicBaseUrl);
   }
 
   if (requestHost) {
@@ -146,6 +150,88 @@ function getJoinUrls(request) {
   urls.add(`http://127.0.0.1:${PORT}`);
 
   return [...urls];
+}
+
+function updateRuntimePublicBaseUrl(candidateUrl) {
+  if (!candidateUrl) {
+    return;
+  }
+
+  runtimePublicBaseUrl = candidateUrl.replace(/\/$/, "");
+  console.log(`Public join URL: ${runtimePublicBaseUrl}`);
+}
+
+function watchCloudflaredStream(stream) {
+  let buffer = "";
+
+  stream.on("data", (chunk) => {
+    buffer += chunk.toString();
+    const lines = buffer.split(/\r?\n/);
+    buffer = lines.pop() || "";
+
+    lines.forEach((line) => {
+      const match = line.match(/https:\/\/[a-z0-9.-]+\.trycloudflare\.com/i);
+      if (match) {
+        updateRuntimePublicBaseUrl(match[0]);
+      }
+    });
+  });
+}
+
+function startCloudflareQuickTunnel() {
+  if (PUBLIC_BASE_URL) {
+    return;
+  }
+
+  cloudflaredProcess = spawn(
+    "cloudflared",
+    ["tunnel", "--url", `http://127.0.0.1:${PORT}`],
+    {
+      stdio: ["ignore", "pipe", "pipe"]
+    }
+  );
+
+  cloudflaredProcess.on("error", (error) => {
+    console.error("Could not start cloudflared:", error.message);
+  });
+
+  cloudflaredProcess.on("exit", (code, signal) => {
+    if (!shuttingDown) {
+      console.error(`cloudflared stopped unexpectedly (code: ${code}, signal: ${signal})`);
+    }
+    cloudflaredProcess = null;
+  });
+
+  watchCloudflaredStream(cloudflaredProcess.stdout);
+  watchCloudflaredStream(cloudflaredProcess.stderr);
+  console.log("Starting Cloudflare Quick Tunnel...");
+}
+
+function stopCloudflareQuickTunnel() {
+  if (cloudflaredProcess && !cloudflaredProcess.killed) {
+    cloudflaredProcess.kill("SIGTERM");
+  }
+}
+
+function attachShutdownHandlers(server) {
+  const handleSignal = (signal) => {
+    if (shuttingDown) {
+      return;
+    }
+
+    shuttingDown = true;
+    stopCloudflareQuickTunnel();
+    server.close(() => {
+      process.exit(0);
+    });
+
+    setTimeout(() => {
+      process.exit(0);
+    }, 1_000).unref();
+  };
+
+  process.on("SIGINT", handleSignal);
+  process.on("SIGTERM", handleSignal);
 }
 
 function parseRequestBody(request) {
@@ -450,7 +536,13 @@ async function main() {
   server.listen(PORT, HOST, () => {
     console.log(`Question board running on http://${HOST}:${PORT}`);
     console.log(`Moderator token: ${MODERATOR_TOKEN}`);
+    if (PUBLIC_BASE_URL) {
+      console.log(`Public join URL: ${PUBLIC_BASE_URL}`);
+    }
+    startCloudflareQuickTunnel();
   });
+
+  attachShutdownHandlers(server);
 }
 
 main().catch((error) => {

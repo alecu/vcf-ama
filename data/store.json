@@ -2,7 +2,7 @@
   "event": {
     "name": "Preguntas en Vivo | VCF Latam",
     "description": "Mandá y votá las preguntas más valiosas para la entrevista de VCF Latam.",
-    "updatedAt": "2026-04-13T00:45:06.393Z"
+    "updatedAt": "2026-04-13T02:56:36.760Z"
   },
   "questions": [
     {
@@ -40,7 +40,7 @@
       "text": "Como hiciste las lianas de Pitfall?",
       "author": "Diego",
       "createdAt": "2026-04-13T00:39:41.219Z",
-      "updatedAt": "2026-04-13T00:39:41.219Z",
+      "updatedAt": "2026-04-13T02:52:00.670Z",
       "status": "open",
       "pinned": false,
       "voteCount": 0
@@ -50,7 +50,7 @@
       "text": "Cual es tu juego preferido?",
       "author": "Pancho",
       "createdAt": "2026-04-13T00:39:55.906Z",
-      "updatedAt": "2026-04-13T00:41:13.684Z",
+      "updatedAt": "2026-04-13T02:52:03.640Z",
       "status": "open",
       "pinned": false,
       "voteCount": 1
@@ -60,7 +60,7 @@
       "text": "Querés más a tu mamá o a tu papá?",
       "author": "Susanita",
       "createdAt": "2026-04-13T00:40:14.456Z",
-      "updatedAt": "2026-04-13T00:45:06.393Z",
+      "updatedAt": "2026-04-13T02:56:36.760Z",
       "status": "open",
       "pinned": true,
       "voteCount": 1
@@ -72,6 +72,7 @@
       "de6cb52a-223c-451b-8ad5-3bd989ddad95",
       "50d18d09-acd3-44aa-847b-0276d71e4ec5",
       "db940159-ecf3-4723-951d-fe296b651785"
-    ]
+    ],
+    "bcdfd501-240a-41f3-b3dc-e20245d0cf9b": []
   }
 }

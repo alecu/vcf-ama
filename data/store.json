@@ -1,0 +1,77 @@
+{
+  "event": {
+    "name": "Preguntas en Vivo | VCF Latam",
+    "description": "Mandá y votá las preguntas más valiosas para la entrevista de VCF Latam.",
+    "updatedAt": "2026-04-13T00:45:06.393Z"
+  },
+  "questions": [
+    {
+      "id": "de6cb52a-223c-451b-8ad5-3bd989ddad95",
+      "text": "mondongous",
+      "author": "Anonymous",
+      "createdAt": "2026-04-01T16:58:51.899Z",
+      "updatedAt": "2026-04-13T00:40:59.071Z",
+      "status": "hidden",
+      "pinned": false,
+      "voteCount": 1
+    },
+    {
+      "id": "a07a461e-bb2a-43f0-bd29-9bc85d5dd8f1",
+      "text": "Another one bites the dust",
+      "author": "alecu",
+      "createdAt": "2026-04-01T16:59:05.981Z",
+      "updatedAt": "2026-04-13T00:41:00.452Z",
+      "status": "hidden",
+      "pinned": false,
+      "voteCount": 0
+    },
+    {
+      "id": "fb848873-60f5-478e-8061-dae8e1154b4f",
+      "text": "zhi shi shenme",
+      "author": "felupo",
+      "createdAt": "2026-04-13T00:10:05.460Z",
+      "updatedAt": "2026-04-13T00:40:57.976Z",
+      "status": "hidden",
+      "pinned": true,
+      "voteCount": 0
+    },
+    {
+      "id": "c534916f-4fee-486e-ba9b-1443fd9a41fe",
+      "text": "Como hiciste las lianas de Pitfall?",
+      "author": "Diego",
+      "createdAt": "2026-04-13T00:39:41.219Z",
+      "updatedAt": "2026-04-13T00:39:41.219Z",
+      "status": "open",
+      "pinned": false,
+      "voteCount": 0
+    },
+    {
+      "id": "50d18d09-acd3-44aa-847b-0276d71e4ec5",
+      "text": "Cual es tu juego preferido?",
+      "author": "Pancho",
+      "createdAt": "2026-04-13T00:39:55.906Z",
+      "updatedAt": "2026-04-13T00:41:13.684Z",
+      "status": "open",
+      "pinned": false,
+      "voteCount": 1
+    },
+    {
+      "id": "db940159-ecf3-4723-951d-fe296b651785",
+      "text": "Querés más a tu mamá o a tu papá?",
+      "author": "Susanita",
+      "createdAt": "2026-04-13T00:40:14.456Z",
+      "updatedAt": "2026-04-13T00:45:06.393Z",
+      "status": "open",
+      "pinned": true,
+      "voteCount": 1
+    }
+  ],
+  "votes": {
+    "635ca475-fe53-4a2f-a43d-85f25346d619": [],
+    "e81325df-8deb-4f66-abae-1ee1f6dfa4a5": [
+      "de6cb52a-223c-451b-8ad5-3bd989ddad95",
+      "50d18d09-acd3-44aa-847b-0276d71e4ec5",
+      "db940159-ecf3-4723-951d-fe296b651785"
+    ]
+  }
+}

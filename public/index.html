@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preguntas en Vivo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <span class="brand-mark">VCF</span>
+            <span class="brand-name">Latam</span>
+          </div>
+          <p class="eyebrow">Preguntas de la Comunidad</p>
+          <h1 id="event-name">Sumemos las mejores preguntas para la charla.</h1>
+          <p id="event-description" class="hero-text">
+            Usá el tablero en vivo para destacar las preguntas más valiosas de la audiencia de VCF Latam.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="admin-link" href="/presenter.html">Vista de presentaci&oacute;n</a>
+          <a class="admin-link" href="/admin.html">Vista de moderaci&oacute;n</a>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card submit-card">
+          <div class="card-heading">
+            <p class="section-label">Particip&aacute;</p>
+            <h2>Dej&aacute; tu pregunta</h2>
+          </div>
+          <p class="card-intro">
+            Hacela corta, concreta y &uacute;til para la persona invitada en el escenario.
+          </p>
+          <form id="question-form" class="question-form">
+            <label>
+              Tu nombre
+              <input
+                id="author"
+                name="author"
+                type="text"
+                maxlength="40"
+                placeholder="Pod&eacute;s dejarlo an&oacute;nimo"
+              />
+            </label>
+            <label>
+              Pregunta
+              <textarea
+                id="question"
+                name="question"
+                rows="5"
+                maxlength="280"
+                placeholder="&iquest;Qu&eacute; te gustar&iacute;a que le pregunten?"
+                required
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-button">Enviar pregunta</button>
+            <p id="form-message" class="form-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="card list-card">
+          <div class="card-heading">
+            <p class="section-label">En Vivo</p>
+            <h2>Preguntas destacadas</h2>
+          </div>
+          <div class="stat-strip">
+            <div class="stat-chip">
+              <span class="stat-label">Evento</span>
+              <strong>VCF Latam</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Formato</span>
+              <strong>Voto del p&uacute;blico</strong>
+            </div>
+          </div>
+          <div id="question-list" class="question-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="question-template">
+      <article class="question-item">
+        <div class="question-main">
+          <div class="question-meta">
+            <span class="question-author"></span>
+            <span class="question-status"></span>
+          </div>
+          <p class="question-text"></p>
+        </div>
+        <button class="vote-button" type="button">
+          <span class="vote-count">0</span>
+          <span class="vote-label">votos</span>
+        </button>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

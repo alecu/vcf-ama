@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moderator Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero compact">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <span class="brand-mark">VCF</span>
+            <span class="brand-name">Latam</span>
+          </div>
+          <p class="eyebrow">Moderator Dashboard</p>
+          <h1 id="admin-event-name">Shape the live queue during the interview.</h1>
+          <p id="admin-event-description" class="hero-text">
+            Review, star, export, reset, and share the live board without leaving the page.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="admin-link" href="/presenter.html">Presenter view</a>
+          <a class="admin-link" href="/">Public board</a>
+        </div>
+      </header>
+
+      <main class="layout single-column">
+        <section class="card submit-card">
+          <div class="card-heading">
+            <p class="section-label">Access</p>
+            <h2>Moderator token</h2>
+          </div>
+          <form id="login-form" class="question-form token-form">
+            <label>
+              Token
+              <input
+                id="token"
+                name="token"
+                type="password"
+                placeholder="Enter moderator token"
+                required
+              />
+            </label>
+            <button type="submit" class="primary-button">Unlock dashboard</button>
+            <p id="login-message" class="form-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="ops-grid">
+          <section class="card join-card">
+            <div class="card-heading">
+              <p class="section-label">Share</p>
+              <h2>Join link and QR</h2>
+            </div>
+            <label class="stacked-field">
+              Join URL
+              <select id="join-url-select"></select>
+            </label>
+            <div id="qr-code" class="qr-code empty-state">Unlock the dashboard to generate a QR.</div>
+            <button id="copy-link-button" type="button" class="primary-button secondary-button">
+              Copy join link
+            </button>
+            <a class="admin-link wide-link" href="/presenter.html" target="_blank" rel="noreferrer">
+              Open presenter screen
+            </a>
+          </section>
+
+          <section class="card action-card">
+            <div class="card-heading">
+              <p class="section-label">Operate</p>
+              <h2>Export and reset</h2>
+            </div>
+            <p class="card-intro">
+              Export the current board before the event ends, or reset it between sessions.
+            </p>
+            <div class="tool-actions">
+              <button id="export-button" type="button" class="primary-button">
+                Export JSON
+              </button>
+              <button id="reset-button" type="button" class="primary-button danger-button">
+                Reset board
+              </button>
+            </div>
+            <p id="ops-message" class="form-message" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section class="card list-card">
+          <div class="card-heading">
+            <p class="section-label">Queue</p>
+            <h2>All submitted questions</h2>
+          </div>
+          <div id="admin-list" class="admin-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="admin-question-template">
+      <article class="admin-item">
+        <div class="question-main">
+          <div class="question-meta">
+            <span class="question-author"></span>
+            <span class="question-status"></span>
+          </div>
+          <p class="question-text"></p>
+        </div>
+        <div class="admin-side">
+          <div class="vote-pill"></div>
+          <div class="admin-actions">
+            <button type="button" data-action="pin">Star</button>
+            <button type="button" data-action="asked">Mark asked</button>
+            <button type="button" data-action="open">Reopen</button>
+            <button type="button" data-action="hide">Hide</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/qr.js" defer></script>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

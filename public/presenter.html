@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preguntas en Vivo | VCF Latam</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="presenter-body">
+    <div class="presenter-shell">
+      <aside class="presenter-sidebar card">
+        <div class="presenter-intro">
+          <h1 id="presenter-event-name" class="presenter-title">Preguntas destacadas del p&uacute;blico</h1>
+          <p id="presenter-event-description" class="hero-text presenter-text">
+            Escane&aacute; para sumarte al tablero en vivo y votar las preguntas m&aacute;s valiosas.
+          </p>
+        </div>
+
+        <div class="presenter-qr-wrap">
+          <div id="presenter-qr" class="qr-code presenter-qr"></div>
+          <p class="presenter-url-label">Vot&aacute; las preguntas y sum&aacute; la tuya</p>
+          <p id="presenter-join-url" class="presenter-url"></p>
+        </div>
+
+        <div class="presenter-meta">
+          <div class="stat-chip presenter-chip">
+            <span class="stat-label">Actualizaci&oacute;n</span>
+            <strong>Cada 7 segundos</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="presenter-main">
+        <header class="presenter-header">
+          <div>
+            <p class="section-label">Pantalla Principal</p>
+            <h2>Preguntas m&aacute;s votadas</h2>
+          </div>
+          <div class="stat-strip">
+            <div class="stat-chip">
+              <span class="stat-label">Formato</span>
+              <strong>Ranking del p&uacute;blico</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Pantalla</span>
+              <strong>Modo presentaci&oacute;n</strong>
+            </div>
+          </div>
+        </header>
+
+        <div id="presenter-list" class="presenter-list"></div>
+      </main>
+    </div>
+
+    <template id="presenter-question-template">
+      <article class="presenter-question">
+        <div class="presenter-question-rank"></div>
+        <div class="presenter-question-main">
+          <div class="question-meta">
+            <span class="question-author"></span>
+            <span class="question-status"></span>
+          </div>
+          <p class="presenter-question-text"></p>
+        </div>
+        <div class="presenter-votes">
+          <span class="presenter-moderator-badge" hidden>Destacada por moderaci&oacute;n</span>
+          <span class="presenter-vote-count"></span>
+          <span class="presenter-vote-label">votos</span>
+        </div>
+      </article>
+    </template>
+
+    <script src="/qr.js" defer></script>
+    <script src="/presenter.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "vcf-question-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-friendly interview question board for live events",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

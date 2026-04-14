@@ -1,44 +1,70 @@
 # Question Board
 
-Responsive website for collecting and ranking interview questions during an offline event, branded for VCF Latam.
+Responsive website for collecting and ranking interview questions during an event, branded for VCF Latam and prepared for deployment on Vercel with Postgres.
 
 ## Features
 
 - Public attendee board for submitting questions
 - One-tap upvoting with one vote per device per question
 - Moderator dashboard for starring, hiding, and marking questions as asked
-- Join URL picker with an on-page QR code for local-network access
+- Join URL picker with an on-page QR code
 - Export and reset tools for event operators
-- File-backed storage so the queue survives server restarts
-- No external dependencies, which keeps local event setup simple
+- Postgres-backed persistence for questions, votes, and event metadata
+- Vercel-compatible API functions under `api/`
+
+## Stack
+
+- Static frontend from `public/`
+- Vercel Functions from `api/`
+- Shared business logic in `lib/`
+- Postgres via `POSTGRES_URL`
+
+## Environment
+
+Create these environment variables locally and in Vercel:
+
+```bash
+POSTGRES_URL=postgres://...
+MODERATOR_TOKEN=my-secret
+PUBLIC_BASE_URL=https://ama.example.com
+```
+
+`PUBLIC_BASE_URL` is optional. If omitted, the app uses the current request origin for the QR/share links.
 
 ## Run locally
 
 ```bash
-npm start
+npm install
+npm run dev
 ```
 
-The app starts on `http://localhost:3000` and also opens a Cloudflare Quick
-Tunnel automatically, using that public URL in the presenter QR.
+The local dev server runs on `http://localhost:3000`.
+
+## Import existing JSON data
+
+If you want to migrate the current `data/store.json` snapshot into Postgres:
+
+```bash
+npm run import-store
+```
 
 ## Moderator access
 
-Set a custom moderator token before starting the server:
+Open `/admin.html` and enter the same `MODERATOR_TOKEN`.
 
-```bash
-MODERATOR_TOKEN=my-secret npm start
-```
+## Deploy to Vercel
 
-Then open `/admin.html` and enter the same token.
+1. Create a Postgres database and copy its connection string into `POSTGRES_URL`.
+2. Add the same environment variables in Vercel.
+3. Import this repository in Vercel.
+4. Deploy.
 
-## Offline event setup
+The frontend will keep using the same routes:
+- `/`
+- `/presenter.html`
+- `/admin.html`
 
-1. Start the app on the host laptop.
-2. Put the laptop on the venue Wi-Fi or create a hotspot.
-3. Open `/admin.html`, unlock the dashboard, and use the built-in QR card to share the join URL.
-4. Keep `/admin.html` open on the host screen for moderation.
-5. Export the board as JSON before closing the event if you want a permanent record.
+## Notes
 
-## Data
-
-Questions and votes are stored in [data/store.json](/Users/alecu/retro/VCF/data/store.json) after the first run.
+- `data/store.json` is now just a migration backup, not the runtime database.
+- `vercel.json` keeps the existing API URLs working while routing them to flat Vercel function files.

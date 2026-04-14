@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/questions/:id/vote",
+      "destination": "/api/question-vote?id=:id"
+    },
+    {
+      "source": "/api/admin/questions/:id",
+      "destination": "/api/admin-question?id=:id"
+    },
+    {
+      "source": "/api/admin/questions",
+      "destination": "/api/admin-questions"
+    },
+    {
+      "source": "/api/admin/export",
+      "destination": "/api/admin-export"
+    },
+    {
+      "source": "/api/admin/reset",
+      "destination": "/api/admin-reset"
+    }
+  ]
+}

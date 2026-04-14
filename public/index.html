@@ -91,10 +91,16 @@
           </div>
           <p class="question-text"></p>
         </div>
-        <button class="vote-button" type="button">
-          <span class="vote-count">0</span>
-          <span class="vote-label">votos</span>
-        </button>
+        <div class="vote-actions">
+          <div class="vote-tally">
+            <span class="vote-count">0</span>
+            <span class="vote-label">votos</span>
+          </div>
+          <button class="vote-button" type="button" aria-label="Votar pregunta">
+            <span class="heart-icon heart-outline" aria-hidden="true">&#9825;</span>
+            <span class="heart-icon heart-filled" aria-hidden="true">&#9829;</span>
+          </button>
+        </div>
       </article>
     </template>
 

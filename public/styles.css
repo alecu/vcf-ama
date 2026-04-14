@@ -347,27 +347,67 @@ select:focus {
   line-height: 1.5;
 }
 
+.vote-actions {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.vote-tally {
+  text-align: center;
+}
+
 .vote-button {
-  min-width: 88px;
+  width: 58px;
+  height: 58px;
   border: 1px solid rgba(189, 93, 56, 0.18);
-  border-radius: 22px;
-  padding: 12px 10px;
-  background: rgba(189, 93, 56, 0.08);
-  color: var(--accent-strong);
-  font: inherit;
-  font-weight: 700;
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(189, 93, 56, 0.06);
+  color: #c74a4a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  position: relative;
 }
 
 .vote-button.voted {
-  background: var(--accent);
-  color: white;
+  background: rgba(199, 74, 74, 0.12);
+  border-color: rgba(199, 74, 74, 0.28);
+  color: #c74a4a;
+}
+
+.heart-icon {
+  position: absolute;
+  font-size: 1.95rem;
+  line-height: 1;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.heart-filled {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.vote-button.voted .heart-outline {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.vote-button.voted .heart-filled {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .vote-count {
   display: block;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   line-height: 1;
+  font-weight: 800;
 }
 
 .vote-label {
@@ -686,6 +726,10 @@ select:focus {
 
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .vote-actions {
+    justify-items: start;
   }
 
   .ops-grid {

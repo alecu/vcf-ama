@@ -76,6 +76,10 @@ function renderQuestions(questions) {
     statusTag.dataset.status = status.value;
     voteCount.textContent = question.voteCount;
     voteButton.dataset.id = question.id;
+    voteButton.setAttribute(
+      "aria-label",
+      votedIds.has(question.id) ? "Sacar voto de la pregunta" : "Votar pregunta"
+    );
 
     if (votedIds.has(question.id)) {
       voteButton.classList.add("voted");

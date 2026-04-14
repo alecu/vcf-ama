@@ -2,5 +2,9 @@ node_modules/
 .DS_Store
 .env
 .env.*
+!.env.example
 *.log
 Untitled-1
+.vercel/
+.vercel
+.env*.local

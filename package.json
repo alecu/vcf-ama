@@ -2,8 +2,14 @@
   "name": "vcf-question-board",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Offline-friendly interview question board for live events",
   "scripts": {
-    "start": "node server.js"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "import-store": "node scripts/import-store.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
   }
 }
